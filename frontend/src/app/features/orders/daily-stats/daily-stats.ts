@@ -27,13 +27,17 @@ import { OrderService } from '../../../core/services/order.service';
         <h1>Daily delivery stats</h1>
       </header>
 
-      <mat-card>
-        <mat-card-content class="row">
-          <mat-form-field appearance="outline">
+      <mat-card appearance="outlined" class="filter-card">
+        <mat-card-header>
+          <mat-card-title>Select date</mat-card-title>
+          <mat-card-subtitle>Delivered orders and revenue for that calendar day</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content class="stats-filter-row">
+          <mat-form-field appearance="outline" class="date-field">
             <mat-label>Date</mat-label>
             <input matInput type="date" [(ngModel)]="date" />
           </mat-form-field>
-          <button mat-flat-button color="primary" (click)="load()">
+          <button mat-flat-button color="primary" type="button" (click)="load()">
             <mat-icon>analytics</mat-icon>
             Show stats
           </button>
@@ -42,22 +46,22 @@ import { OrderService } from '../../../core/services/order.service';
 
       @if (stats(); as s) {
         <div class="results">
-          <mat-card class="stat-card">
+          <mat-card class="stat-card" appearance="outlined">
             <mat-card-content>
               <div class="label">Delivered orders</div>
-              <div class="value">{{ s.deliveredCount }}</div>
+              <div class="value kpi">{{ s.deliveredCount }}</div>
             </mat-card-content>
           </mat-card>
-          <mat-card class="stat-card">
+          <mat-card class="stat-card" appearance="outlined">
             <mat-card-content>
               <div class="label">Revenue</div>
-              <div class="value">{{ s.revenue | currency: 'HUF' }}</div>
+              <div class="value kpi">{{ s.revenue | currency: 'HUF' }}</div>
             </mat-card-content>
           </mat-card>
-          <mat-card class="stat-card">
+          <mat-card class="stat-card stat-card-meta" appearance="outlined">
             <mat-card-content>
               <div class="label">Date</div>
-              <div class="value">{{ s.date }}</div>
+              <div class="value meta">{{ s.date }}</div>
             </mat-card-content>
           </mat-card>
         </div>
@@ -66,24 +70,38 @@ import { OrderService } from '../../../core/services/order.service';
   `,
   styles: [
     `
-      .row {
+      .stats-filter-row {
         display: flex;
+        flex-wrap: wrap;
         gap: 12px;
         align-items: center;
+      }
+      .date-field {
+        min-width: min(220px, 100%);
+        flex: 1 1 200px;
       }
       .results {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 16px;
-        margin-top: 24px;
+        gap: var(--section-gap, 16px);
+        margin-top: var(--section-gap, 24px);
       }
       .stat-card .label {
         color: rgba(0, 0, 0, 0.6);
         font-size: 0.9rem;
         margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 500;
       }
-      .stat-card .value {
-        font-size: 2rem;
+      .stat-card .value.kpi {
+        font-size: 2.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .stat-card .value.meta {
+        font-size: 1.35rem;
         font-weight: 600;
       }
     `,

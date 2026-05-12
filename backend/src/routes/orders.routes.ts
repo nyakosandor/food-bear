@@ -34,7 +34,7 @@ router.get('/', async (req, res) => {
   res.json(orders);
 });
 
-// IMPORTANT: more specific routes must come before /:id so they aren't shadowed.
+// more specific routes must come before /:id so they aren't shadowed.
 router.get('/stats/daily', async (req, res) => {
   const dateStr = (req.query.date as string) || new Date().toISOString().slice(0, 10);
   const start = new Date(`${dateStr}T00:00:00.000`);

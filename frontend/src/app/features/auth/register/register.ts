@@ -23,9 +23,12 @@ import { AuthService } from '../../../core/services/auth.service';
   ],
   template: `
     <section class="auth-page">
-      <mat-card class="auth-card">
+      <mat-card appearance="outlined" class="auth-card">
+        <mat-card-header>
+          <mat-card-title>Register</mat-card-title>
+          <mat-card-subtitle>Create an admin account</mat-card-subtitle>
+        </mat-card-header>
         <mat-card-content>
-          <h1>Register</h1>
           <form [formGroup]="form" (ngSubmit)="submit()">
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Username</mat-label>
@@ -64,17 +67,19 @@ import { AuthService } from '../../../core/services/auth.service';
   styles: [
     `
       .auth-page {
-        max-width: 400px;
-        margin: 64px auto;
-        padding: 0 16px;
+        max-width: min(420px, 100%);
+        margin: 48px auto;
+        padding: 0 var(--page-padding, 16px);
+        box-sizing: border-box;
       }
-      h1 {
-        margin: 0 0 16px;
+      .auth-card mat-card-header {
+        padding-bottom: 0;
       }
       form {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 8px;
+        margin-top: 8px;
       }
       .hint {
         margin-top: 16px;

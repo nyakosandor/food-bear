@@ -3,6 +3,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Partner } from '../../../core/models/models';
@@ -12,7 +13,7 @@ import { PartnerFormDialogComponent, PartnerFormResult } from '../partner-form/p
 
 @Component({
   selector: 'app-partner-list',
-  imports: [MatTableModule, MatButtonModule, MatIconModule, MatTooltipModule],
+  imports: [MatTableModule, MatButtonModule, MatIconModule, MatTooltipModule, MatCardModule],
   template: `
     <section class="page">
       <header class="page-header">
@@ -30,9 +31,16 @@ import { PartnerFormDialogComponent, PartnerFormResult } from '../partner-form/p
       </header>
 
       @if (partners().length === 0) {
-        <p>No partners yet.</p>
+        <mat-card class="empty-state" appearance="outlined">
+          <mat-card-content>
+            <mat-icon>storefront</mat-icon>
+            <p>No partners yet.</p>
+            <p class="muted">Add a restaurant with <strong>New partner</strong> when you are logged in.</p>
+          </mat-card-content>
+        </mat-card>
       } @else {
-        <table mat-table [dataSource]="partners()" class="mat-elevation-z1 full-width">
+        <mat-card class="data-table-card" appearance="outlined">
+          <table mat-table [dataSource]="partners()" class="full-width">
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef>Name</th>
             <td mat-cell *matCellDef="let p">{{ p.name }}</td>
@@ -74,6 +82,7 @@ import { PartnerFormDialogComponent, PartnerFormResult } from '../partner-form/p
           <tr mat-header-row *matHeaderRowDef="columns"></tr>
           <tr mat-row *matRowDef="let row; columns: columns"></tr>
         </table>
+        </mat-card>
       }
     </section>
   `,
@@ -83,8 +92,8 @@ import { PartnerFormDialogComponent, PartnerFormResult } from '../partner-form/p
         width: 120px;
         text-align: right;
       }
-      table {
-        background: #fff;
+      tr.mat-mdc-row:hover {
+        background-color: rgba(0, 0, 0, 0.02);
       }
     `,
   ],

@@ -55,7 +55,8 @@ export interface CourierFormResult {
         display: flex;
         flex-direction: column;
         gap: 8px;
-        min-width: 320px;
+        min-width: min(320px, 100%);
+        box-sizing: border-box;
         padding-top: 8px;
       }
     `,

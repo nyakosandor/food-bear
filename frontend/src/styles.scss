@@ -1,5 +1,19 @@
 @use '@angular/material' as mat;
 
+:root {
+  --page-max-width: 1200px;
+  --page-padding: 24px;
+  --section-gap: 20px;
+  --surface-canvas: #f3f4f6;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --page-padding: 16px;
+    --section-gap: 16px;
+  }
+}
+
 html {
   color-scheme: light;
   @include mat.theme((
@@ -8,7 +22,7 @@ html {
       tertiary: mat.$blue-palette,
     ),
     typography: Roboto,
-    density: 0,
+    density: -1,
   ));
 }
 
@@ -16,11 +30,21 @@ html, body {
   height: 100%;
   margin: 0;
   font-family: Roboto, 'Helvetica Neue', sans-serif;
-  background-color: #fafafa;
+  background-color: var(--surface-canvas);
 }
 
 a {
   color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+.mat-mdc-button:focus-visible,
+.mat-mdc-unelevated-button:focus-visible,
+.mat-mdc-outlined-button:focus-visible,
+.mat-mdc-icon-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .full-width {
@@ -32,18 +56,81 @@ a {
 }
 
 .page {
-  padding: 24px;
-  max-width: 1200px;
+  padding: var(--page-padding);
+  max-width: var(--page-max-width);
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .page-header {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: var(--section-gap);
 
   h1 {
     margin: 0;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
+
+  > .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.empty-state mat-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 24px 16px;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: rgba(0, 0, 0, 0.38);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .muted {
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 0.9rem;
+  }
+}
+
+.data-table-card {
+  padding: 0;
+  overflow: hidden;
+
+  .mat-mdc-table {
+    background: #fff;
+  }
+
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  max-width: min(560px, calc(100vw - 32px));
+}
+
+.mat-mdc-menu-panel a.mat-mdc-menu-item.active-menu {
+  font-weight: 600;
+  background-color: rgba(0, 0, 0, 0.06);
 }

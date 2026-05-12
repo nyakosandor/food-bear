@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Courier } from '../../../core/models/models';
@@ -24,6 +25,7 @@ import {
     MatIconModule,
     MatTooltipModule,
     MatChipsModule,
+    MatCardModule,
   ],
   template: `
     <section class="page">
@@ -42,9 +44,16 @@ import {
       </header>
 
       @if (couriers().length === 0) {
-        <p>No couriers yet.</p>
+        <mat-card class="empty-state" appearance="outlined">
+          <mat-card-content>
+            <mat-icon>local_shipping</mat-icon>
+            <p>No couriers yet.</p>
+            <p class="muted">Add couriers with <strong>New courier</strong> when you are logged in.</p>
+          </mat-card-content>
+        </mat-card>
       } @else {
-        <table mat-table [dataSource]="couriers()" class="mat-elevation-z1 full-width">
+        <mat-card class="data-table-card" appearance="outlined">
+          <table mat-table [dataSource]="couriers()" class="full-width">
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef>Name</th>
             <td mat-cell *matCellDef="let c">{{ c.name }}</td>
@@ -91,6 +100,7 @@ import {
           <tr mat-header-row *matHeaderRowDef="columns"></tr>
           <tr mat-row *matRowDef="let row; columns: columns"></tr>
         </table>
+        </mat-card>
       }
     </section>
   `,
@@ -100,8 +110,8 @@ import {
         width: 160px;
         text-align: right;
       }
-      table {
-        background: #fff;
+      tr.mat-mdc-row:hover {
+        background-color: rgba(0, 0, 0, 0.02);
       }
       mat-chip.busy {
         background-color: #ffcdd2;

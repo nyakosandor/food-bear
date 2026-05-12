@@ -1,17 +1,41 @@
 <mat-toolbar color="primary" class="app-toolbar">
-  <a routerLink="/" class="brand">
+  <a routerLink="/" class="brand" aria-label="FoodBear home">
     <mat-icon>restaurant</mat-icon>
     <span>FoodBear</span>
   </a>
 
-  <nav class="nav-links">
+  <nav class="nav-links nav-desktop" aria-label="Main navigation">
     <a mat-button routerLink="/partners" routerLinkActive="active">Partners</a>
     <a mat-button routerLink="/foods" routerLinkActive="active">Foods</a>
     <a mat-button routerLink="/couriers" routerLinkActive="active">Couriers</a>
-    <a mat-button routerLink="/orders" routerLinkActive="active">Orders</a>
+    <a mat-button routerLink="/orders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Orders</a
+    >
     <a mat-button routerLink="/orders/assign" routerLinkActive="active">Assignment</a>
     <a mat-button routerLink="/stats" routerLinkActive="active">Stats</a>
   </nav>
+
+  <button
+    mat-icon-button
+    type="button"
+    class="nav-mobile-trigger"
+    [matMenuTriggerFor]="navMenu"
+    aria-label="Open navigation menu"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-menu #navMenu="matMenu">
+    <a mat-menu-item routerLink="/partners" routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
+      >Partners</a
+    >
+    <a mat-menu-item routerLink="/foods" routerLinkActive="active-menu">Foods</a>
+    <a mat-menu-item routerLink="/couriers" routerLinkActive="active-menu">Couriers</a>
+    <a mat-menu-item routerLink="/orders" routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+      >Orders</a
+    >
+    <a mat-menu-item routerLink="/orders/assign" routerLinkActive="active-menu">Assignment</a>
+    <a mat-menu-item routerLink="/stats" routerLinkActive="active-menu">Stats</a>
+  </mat-menu>
 
   <span class="spacer"></span>
 
@@ -21,7 +45,7 @@
       {{ auth.user()?.username }}
     </button>
     <mat-menu #userMenu="matMenu">
-      <button mat-menu-item (click)="logout()">
+      <button mat-menu-item type="button" (click)="logout()">
         <mat-icon>logout</mat-icon>
         <span>Log out</span>
       </button>
@@ -35,6 +59,6 @@
   }
 </mat-toolbar>
 
-<main>
+<main class="app-main">
   <router-outlet></router-outlet>
 </main>

@@ -19,60 +19,60 @@ async function seed() {
 
   const gundel = await partnerRepo.save(
     partnerRepo.create({
-      name: 'Gundel Étterem',
-      address: '1146 Budapest, Gundel Károly út 4.',
-      taxNumber: '10802075-2-42',
-      phone: '+36 1 889 8100',
+      name: 'Hegyalja Étterem',
+      address: '3535 Miskolc, Hegyalja utca 12.',
+      taxNumber: '10802075-2-05',
+      phone: '+36 46 381 120',
     }),
   );
 
   const nagyi = await partnerRepo.save(
     partnerRepo.create({
-      name: 'Nagyi Palacsintázója',
-      address: '1011 Budapest, Hattyú utca 16.',
-      taxNumber: '12345678-2-41',
-      phone: '+36 1 201 5321',
+      name: 'Szinvapart Palacsintázó',
+      address: '3525 Miskolc, Széchenyi utca 28.',
+      taxNumber: '12345678-2-05',
+      phone: '+36 46 412 903',
     }),
   );
 
   const kolevest = await partnerRepo.save(
     partnerRepo.create({
-      name: 'Köleves Vendéglő',
-      address: '1075 Budapest, Kazinczy utca 41.',
-      taxNumber: '23456789-2-42',
-      phone: '+36 20 213 5999',
+      name: 'Búza tér Vendéglő',
+      address: '3525 Miskolc, Búza tér 13.',
+      taxNumber: '23456789-2-05',
+      phone: '+36 30 213 5999',
     }),
   );
 
   const hummusbar = await partnerRepo.save(
     partnerRepo.create({
-      name: 'Hummusbar Belváros',
-      address: '1052 Budapest, Október 6. utca 19.',
-      taxNumber: '34567890-2-41',
-      phone: '+36 1 354 0440',
+      name: 'Orient Falafel Miskolc',
+      address: '3529 Miskolc, Petőfi Sándor utca 6.',
+      taxNumber: '34567890-2-05',
+      phone: '+36 46 354 044',
     }),
   );
 
   const langosBuda = await partnerRepo.save(
     partnerRepo.create({
-      name: 'Retro Lángos Büfé',
-      address: '1027 Budapest, Margit körút 23.',
-      taxNumber: '45678901-2-41',
+      name: 'Avasi Lángos Büfé',
+      address: '3527 Miskolc, Avasalja út 45.',
+      taxNumber: '45678901-2-05',
       phone: '+36 30 555 1234',
     }),
   );
 
   const pizzaPazzo = await partnerRepo.save(
     partnerRepo.create({
-      name: 'Pizza Pazzo',
-      address: '1085 Budapest, József körút 35.',
-      taxNumber: '56789012-2-42',
-      phone: '+36 1 333 7777',
+      name: 'Piros Pizza Miskolc',
+      address: '3530 Miskolc, Szentpáli út 2.',
+      taxNumber: '56789012-2-05',
+      phone: '+36 46 333 777',
     }),
   );
 
   await foodRepo.save([
-    // Gundel — Hungarian classics
+    // Hegyalja Étterem — Hungarian classics
     foodRepo.create({
       name: 'Gulyásleves',
       photoUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=400',
@@ -92,7 +92,7 @@ async function seed() {
       partnerId: gundel.id,
     }),
 
-    // Nagyi Palacsintázója — pancakes
+    // Szinvapart Palacsintázó — pancakes
     foodRepo.create({
       name: 'Nutellás-banános palacsinta',
       photoUrl: 'https://images.unsplash.com/photo-1565299543923-37dd37887442?w=400',
@@ -112,7 +112,7 @@ async function seed() {
       partnerId: nagyi.id,
     }),
 
-    // Köleves — comfort food
+    // Búza tér Vendéglő — comfort food
     foodRepo.create({
       name: 'Töltött káposzta',
       photoUrl: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400',
@@ -121,7 +121,8 @@ async function seed() {
     }),
     foodRepo.create({
       name: 'Csirkepaprikás galuskával',
-      photoUrl: 'https://images.unsplash.com/photo-1604908554007-fa0db2eb3e2c?w=400',
+      photoUrl:
+        'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&q=80',
       price: 3690,
       partnerId: kolevest.id,
     }),
@@ -132,35 +133,39 @@ async function seed() {
       partnerId: kolevest.id,
     }),
 
-    // Hummusbar
+    // Orient Falafel Miskolc
     foodRepo.create({
       name: 'Klasszikus hummus tál',
-      photoUrl: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=400',
+      photoUrl:
+        'https://images.unsplash.com/photo-1673960854897-749f9d9ebafc?w=400&q=80',
       price: 2290,
       partnerId: hummusbar.id,
     }),
     foodRepo.create({
       name: 'Falafel pita',
-      photoUrl: 'https://images.unsplash.com/photo-1593504049359-74330189a345?w=400',
+      photoUrl:
+        'https://images.unsplash.com/photo-1748955307284-5570601ca41d?w=400&q=80',
       price: 1890,
       partnerId: hummusbar.id,
     }),
 
-    // Retro Lángos
+    // Avasi Lángos Büfé
     foodRepo.create({
       name: 'Sajtos-tejfölös lángos',
-      photoUrl: 'https://images.unsplash.com/photo-1625944525200-2bbe9893bd1d?w=400',
+      photoUrl:
+        'https://images.unsplash.com/photo-1676700310660-e92d03e259c3?w=400&q=80',
       price: 1290,
       partnerId: langosBuda.id,
     }),
     foodRepo.create({
       name: 'Fokhagymás lángos',
-      photoUrl: 'https://images.unsplash.com/photo-1620207418302-439b387441b0?w=400',
+      photoUrl:
+        'https://images.unsplash.com/photo-1596522869169-95231d2b6864?w=400&q=80',
       price: 990,
       partnerId: langosBuda.id,
     }),
 
-    // Pizza Pazzo
+    // Piros Pizza Miskolc
     foodRepo.create({
       name: 'Margherita pizza',
       photoUrl: 'https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=400',
@@ -183,7 +188,7 @@ async function seed() {
     courierRepo.create({ name: 'Horváth Gábor', capacity: 4, isBusy: false }),
   ]);
 
-  console.log('Seed complete: 6 Hungarian partners, 15 foods, 5 couriers.');
+  console.log('Seed complete: 6 Miskolc-area partners, 15 foods, 5 couriers.');
   await AppDataSource.destroy();
 }
 

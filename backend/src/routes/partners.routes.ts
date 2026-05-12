@@ -1,6 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { AppDataSource } from '../data-source';
+import { Food } from '../entities/Food';
+import { Order } from '../entities/Order';
+import { OrderItem } from '../entities/OrderItem';
 import { Partner } from '../entities/Partner';
 import { requireAuth } from '../middleware/auth';
 
@@ -46,10 +49,46 @@ router.put('/:id', requireAuth, async (req, res) => {
 });
 
 router.delete('/:id', requireAuth, async (req, res) => {
-  const repo = AppDataSource.getRepository(Partner);
-  const result = await repo.delete({ id: Number(req.params.id) });
-  if (!result.affected) return res.status(404).json({ error: 'Partner not found' });
-  return res.status(204).send();
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    return res.status(400).json({ error: 'Invalid partner id' });
+  }
+
+  const partnerRepo = AppDataSource.getRepository(Partner);
+  const exists = await partnerRepo.exists({ where: { id } });
+  if (!exists) return res.status(404).json({ error: 'Partner not found' });
+
+  try {
+    await AppDataSource.transaction(async (manager) => {
+      const foods = await manager.find(Food, { where: { partnerId: id }, select: ['id'] });
+      const foodIds = foods.map((f) => f.id);
+      if (foodIds.length > 0) {
+        await manager
+          .createQueryBuilder()
+          .delete()
+          .from(OrderItem)
+          .where('foodId IN (:...foodIds)', { foodIds })
+          .execute();
+      }
+
+      const orderRepo = manager.getRepository(Order);
+      const itemRepo = manager.getRepository(OrderItem);
+      const orders = await orderRepo.find({ select: ['id'] });
+      for (const o of orders) {
+        const remaining = await itemRepo.count({ where: { orderId: o.id } });
+        if (remaining === 0) {
+          await orderRepo.delete({ id: o.id });
+        }
+      }
+
+      await manager.getRepository(Food).delete({ partnerId: id });
+      await manager.delete(Partner, { id });
+    });
+    return res.status(204).send();
+  } catch (err) {
+    console.error('Partner delete failed:', err);
+    return res.status(500).json({ error: 'Failed to delete partner' });
+  }
 });
 
 export default router;

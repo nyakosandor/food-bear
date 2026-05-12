@@ -31,13 +31,25 @@ import { FoodFormDialogComponent, FoodFormResult } from '../food-form/food-form.
       </header>
 
       @if (foods().length === 0) {
-        <p>No foods yet.</p>
+        <mat-card class="empty-state" appearance="outlined">
+          <mat-card-content>
+            <mat-icon>restaurant_menu</mat-icon>
+            <p>No foods yet.</p>
+            <p class="muted">Seed the database or add items with <strong>New food</strong> when logged in.</p>
+          </mat-card-content>
+        </mat-card>
       } @else {
         <div class="cards">
           @for (f of foods(); track f.id) {
-            <mat-card class="food-card">
-              @if (f.photoUrl) {
-                <img mat-card-image [src]="f.photoUrl" [alt]="f.name" />
+            <mat-card class="food-card" appearance="outlined">
+              @if (f.photoUrl && !brokenPhoto(f.id)) {
+                <img
+                  mat-card-image
+                  [src]="f.photoUrl"
+                  [alt]="f.name"
+                  loading="lazy"
+                  (error)="onPhotoError(f.id)"
+                />
               } @else {
                 <div class="placeholder">
                   <mat-icon>fastfood</mat-icon>
@@ -77,7 +89,7 @@ import { FoodFormDialogComponent, FoodFormResult } from '../food-form/food-form.
       .cards {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 16px;
+        gap: var(--section-gap, 16px);
       }
       .food-card img {
         height: 160px;
@@ -118,13 +130,24 @@ export class FoodListComponent implements OnInit {
   protected readonly auth = inject(AuthService);
 
   protected readonly foods = signal<Food[]>([]);
+  /** Food ids whose remote photo failed to load (404, blocked, etc.). */
+  private readonly brokenPhotoIds = signal(new Set<number>());
 
   ngOnInit(): void {
     this.refresh();
   }
 
   private refresh(): void {
+    this.brokenPhotoIds.set(new Set());
     this.api.list().subscribe((data) => this.foods.set(data));
+  }
+
+  protected brokenPhoto(id: number): boolean {
+    return this.brokenPhotoIds().has(id);
+  }
+
+  protected onPhotoError(id: number): void {
+    this.brokenPhotoIds.update((prev) => new Set(prev).add(id));
   }
 
   openCreate(): void {

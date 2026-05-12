@@ -15,7 +15,16 @@ declare global {
   }
 }
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+function requireJwtSecret(): string {
+  const secret = process.env.JWT_SECRET?.trim();
+  if (!secret) {
+    throw new Error(
+      'JWT_SECRET must be set in the environment variable',
+    );
+  }
+  return secret;
+}
+const JWT_SECRET = requireJwtSecret();
 
 export function signToken(user: AuthUser): string {
   return jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, { expiresIn: '7d' });

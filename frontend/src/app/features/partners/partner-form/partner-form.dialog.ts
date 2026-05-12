@@ -55,7 +55,9 @@ export type PartnerFormResult = Omit<Partner, 'id'>;
       .dialog-form {
         display: flex;
         flex-direction: column;
-        min-width: 360px;
+        gap: 4px;
+        min-width: min(360px, 100%);
+        box-sizing: border-box;
         padding-top: 8px;
       }
     `,

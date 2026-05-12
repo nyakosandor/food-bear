@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Courier, Order } from '../../../core/models/models';
 import { CourierService } from '../../../core/services/courier.service';
@@ -21,6 +22,7 @@ import { AuthService } from '../../../core/services/auth.service';
     MatTooltipModule,
     MatChipsModule,
     MatCardModule,
+    MatDividerModule,
   ],
   template: `
     <section class="page">
@@ -42,60 +44,87 @@ import { AuthService } from '../../../core/services/auth.service';
       </header>
 
       @if (activeOrders().length === 0) {
-        <p>No active assigned orders.</p>
+        <mat-card class="empty-state section-block" appearance="outlined">
+          <mat-card-content>
+            <mat-icon>assignment_turned_in</mat-icon>
+            <p>No active assigned orders.</p>
+            <p class="muted">Assign pending orders from the Assignment page.</p>
+          </mat-card-content>
+        </mat-card>
       } @else {
-        <h2>Currently assigned</h2>
-        <div class="cards">
-          @for (order of activeOrders(); track order.id) {
-            <mat-card>
-              <mat-card-content>
-                <h3>Order #{{ order.id }}</h3>
-                <p><strong>Customer:</strong> {{ order.customerName }}</p>
-                <p><strong>Address:</strong> {{ order.customerAddress }}</p>
-                <p><strong>Ordered at:</strong> {{ order.orderedAt | date: 'short' }}</p>
-                <p><strong>Total:</strong> {{ orderTotal(order) | currency: 'HUF' }}</p>
-                <ul class="items">
-                  @for (item of order.items; track item.id) {
-                    <li>{{ item.quantity }} × {{ item.food?.name }}</li>
-                  }
-                </ul>
-              </mat-card-content>
-              <mat-card-actions align="end">
-                <button
-                  mat-flat-button
-                  color="primary"
-                  [disabled]="!auth.isLoggedIn()"
-                  [matTooltip]="auth.isLoggedIn() ? 'Mark as delivered' : 'Login required'"
-                  (click)="markDelivered(order)"
-                >
-                  <mat-icon>check_circle</mat-icon>
-                  Mark delivered
-                </button>
-              </mat-card-actions>
-            </mat-card>
-          }
-        </div>
+        <mat-card class="section-block" appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>Currently assigned</mat-card-title>
+            <mat-card-subtitle>{{ activeOrders().length }} order(s)</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="cards">
+              @for (order of activeOrders(); track order.id) {
+                <mat-card>
+                  <mat-card-content>
+                    <h3>Order #{{ order.id }}</h3>
+                    <p><strong>Customer:</strong> {{ order.customerName }}</p>
+                    <p><strong>Address:</strong> {{ order.customerAddress }}</p>
+                    <p><strong>Ordered at:</strong> {{ order.orderedAt | date: 'short' }}</p>
+                    <p><strong>Total:</strong> {{ orderTotal(order) | currency: 'HUF' }}</p>
+                    <ul class="items">
+                      @for (item of order.items; track item.id) {
+                        <li>{{ item.quantity }} × {{ item.food?.name }}</li>
+                      }
+                    </ul>
+                  </mat-card-content>
+                  <mat-card-actions align="end">
+                    <button
+                      mat-flat-button
+                      color="primary"
+                      [disabled]="!auth.isLoggedIn()"
+                      [matTooltip]="auth.isLoggedIn() ? 'Mark as delivered' : 'Login required'"
+                      (click)="markDelivered(order)"
+                    >
+                      <mat-icon>check_circle</mat-icon>
+                      Mark delivered
+                    </button>
+                  </mat-card-actions>
+                </mat-card>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
       }
 
       @if (deliveredOrders().length > 0) {
-        <h2>Recently delivered</h2>
-        <div class="cards">
-          @for (order of deliveredOrders(); track order.id) {
-            <mat-card class="delivered">
-              <mat-card-content>
-                <h3>Order #{{ order.id }}</h3>
-                <p><strong>Customer:</strong> {{ order.customerName }}</p>
-                <p><strong>Delivered at:</strong> {{ order.deliveredAt | date: 'short' }}</p>
-                <p><strong>Total:</strong> {{ orderTotal(order) | currency: 'HUF' }}</p>
-              </mat-card-content>
-            </mat-card>
-          }
-        </div>
+        <mat-divider class="section-divider"></mat-divider>
+        <mat-card class="section-block" appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>Recently delivered</mat-card-title>
+            <mat-card-subtitle>{{ deliveredOrders().length }} order(s)</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="cards">
+              @for (order of deliveredOrders(); track order.id) {
+                <mat-card class="delivered">
+                  <mat-card-content>
+                    <h3>Order #{{ order.id }}</h3>
+                    <p><strong>Customer:</strong> {{ order.customerName }}</p>
+                    <p><strong>Delivered at:</strong> {{ order.deliveredAt | date: 'short' }}</p>
+                    <p><strong>Total:</strong> {{ orderTotal(order) | currency: 'HUF' }}</p>
+                  </mat-card-content>
+                </mat-card>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
       }
     </section>
   `,
   styles: [
     `
+      .section-block {
+        margin-bottom: 0;
+      }
+      .section-divider {
+        margin: var(--section-gap, 20px) 0;
+      }
       .cards {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

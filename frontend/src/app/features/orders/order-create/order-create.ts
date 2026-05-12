@@ -53,7 +53,11 @@ interface BasketItem {
       }
 
       <form [formGroup]="form" (ngSubmit)="submit()" class="order-form">
-        <mat-card>
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>Customer</mat-card-title>
+            <mat-card-subtitle>Delivery details</mat-card-subtitle>
+          </mat-card-header>
           <mat-card-content class="customer-row">
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Customer name</mat-label>
@@ -66,9 +70,12 @@ interface BasketItem {
           </mat-card-content>
         </mat-card>
 
-        <mat-card>
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>Pick foods</mat-card-title>
+            <mat-card-subtitle>Partner, dish, then add to basket</mat-card-subtitle>
+          </mat-card-header>
           <mat-card-content>
-            <h3>Pick foods</h3>
             <div class="picker-row">
               <mat-form-field appearance="outline" class="picker-field">
                 <mat-label>Partner</mat-label>
@@ -109,9 +116,12 @@ interface BasketItem {
           </mat-card-content>
         </mat-card>
 
-        <mat-card>
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>Basket</mat-card-title>
+            <mat-card-subtitle>Review line items before placing the order</mat-card-subtitle>
+          </mat-card-header>
           <mat-card-content>
-            <h3>Basket</h3>
             @if (basket().length === 0) {
               <p class="muted">No items yet.</p>
             } @else {
@@ -170,7 +180,7 @@ interface BasketItem {
       .order-form {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: var(--section-gap, 20px);
       }
       .customer-row {
         display: flex;

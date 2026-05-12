@@ -1,10 +1,11 @@
 .app-toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   position: sticky;
   top: 0;
   z-index: 10;
+  flex-wrap: nowrap;
 
   .brand {
     display: inline-flex;
@@ -13,20 +14,43 @@
     text-decoration: none;
     color: inherit;
     font-weight: 600;
-    font-size: 1.15rem;
-    margin-right: 12px;
+    font-size: 1.1rem;
+    margin-right: 4px;
+    border-radius: 4px;
   }
 
   .nav-links {
     display: flex;
-    gap: 4px;
+    gap: 2px;
+    align-items: center;
 
     a.active {
-      background-color: rgba(255, 255, 255, 0.15);
+      background-color: rgba(255, 255, 255, 0.22);
+      font-weight: 600;
+    }
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-mobile-trigger {
+    display: inline-flex;
+  }
+
+  @media (min-width: 960px) {
+    .nav-desktop {
+      display: flex;
+    }
+
+    .nav-mobile-trigger {
+      display: none;
     }
   }
 }
 
-main {
+.app-main {
   display: block;
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
 }

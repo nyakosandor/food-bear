@@ -10,6 +10,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatCardModule } from '@angular/material/card';
 import { Order, OrderStatus } from '../../../core/models/models';
 import { OrderService } from '../../../core/services/order.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -28,6 +29,7 @@ import { AuthService } from '../../../core/services/auth.service';
     MatChipsModule,
     MatFormFieldModule,
     MatSelectModule,
+    MatCardModule,
   ],
   template: `
     <section class="page">
@@ -57,9 +59,16 @@ import { AuthService } from '../../../core/services/auth.service';
       </header>
 
       @if (orders().length === 0) {
-        <p>No orders.</p>
+        <mat-card class="empty-state" appearance="outlined">
+          <mat-card-content>
+            <mat-icon>receipt_long</mat-icon>
+            <p>No orders.</p>
+            <p class="muted">Create one from <strong>New order</strong> (login required).</p>
+          </mat-card-content>
+        </mat-card>
       } @else {
-        <table mat-table [dataSource]="orders()" class="mat-elevation-z1 full-width">
+        <mat-card class="data-table-card" appearance="outlined">
+          <table mat-table [dataSource]="orders()" class="full-width">
           <ng-container matColumnDef="id">
             <th mat-header-cell *matHeaderCellDef>#</th>
             <td mat-cell *matCellDef="let o">{{ o.id }}</td>
@@ -116,6 +125,7 @@ import { AuthService } from '../../../core/services/auth.service';
           <tr mat-header-row *matHeaderRowDef="columns"></tr>
           <tr mat-row *matRowDef="let row; columns: columns"></tr>
         </table>
+        </mat-card>
       }
     </section>
   `,
@@ -123,6 +133,7 @@ import { AuthService } from '../../../core/services/auth.service';
     `
       .header-actions {
         display: flex;
+        flex-wrap: wrap;
         gap: 12px;
         align-items: center;
       }
@@ -133,8 +144,8 @@ import { AuthService } from '../../../core/services/auth.service';
         width: 130px;
         text-align: right;
       }
-      table {
-        background: #fff;
+      tr.mat-mdc-row:hover {
+        background-color: rgba(0, 0, 0, 0.02);
       }
       .muted {
         color: rgba(0, 0, 0, 0.6);

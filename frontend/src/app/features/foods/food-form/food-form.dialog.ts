@@ -67,7 +67,9 @@ export interface FoodFormResult {
       .dialog-form {
         display: flex;
         flex-direction: column;
-        min-width: 380px;
+        gap: 4px;
+        min-width: min(380px, 100%);
+        box-sizing: border-box;
         padding-top: 8px;
       }
     `,

@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Courier, Order } from '../../../core/models/models';
 import { OrderService } from '../../../core/services/order.service';
@@ -23,6 +24,7 @@ import { AuthService } from '../../../core/services/auth.service';
     MatCardModule,
     MatChipsModule,
     MatTooltipModule,
+    MatDividerModule,
   ],
   template: `
     <section class="page">
@@ -41,7 +43,7 @@ import { AuthService } from '../../../core/services/auth.service';
       </header>
 
       @if (warningMessage()) {
-        <mat-card class="warning">
+        <mat-card class="warning" appearance="outlined">
           <mat-card-content>
             <mat-icon>warning</mat-icon>
             <span>{{ warningMessage() }}</span>
@@ -49,67 +51,89 @@ import { AuthService } from '../../../core/services/auth.service';
         </mat-card>
       }
 
-      <h2>Pending orders ({{ pendingOrders().length }})</h2>
-      @if (pendingOrders().length === 0) {
-        <p class="muted">No pending orders.</p>
-      } @else {
-        <div class="cards">
-          @for (o of pendingOrders(); track o.id) {
-            <mat-card>
-              <mat-card-content>
-                <h3>Order #{{ o.id }}</h3>
-                <p><strong>{{ o.customerName }}</strong></p>
-                <p class="muted">{{ o.customerAddress }}</p>
-                <p class="muted">{{ o.orderedAt | date: 'short' }}</p>
-                <p>Total: {{ total(o) | currency: 'HUF' }}</p>
-              </mat-card-content>
-            </mat-card>
+      <mat-card appearance="outlined" class="section-card">
+        <mat-card-header>
+          <mat-card-title>Pending orders</mat-card-title>
+          <mat-card-subtitle>{{ pendingOrders().length }} waiting for a courier</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          @if (pendingOrders().length === 0) {
+            <p class="muted">No pending orders.</p>
+          } @else {
+            <div class="cards">
+              @for (o of pendingOrders(); track o.id) {
+                <mat-card>
+                  <mat-card-content>
+                    <h3>Order #{{ o.id }}</h3>
+                    <p><strong>{{ o.customerName }}</strong></p>
+                    <p class="muted">{{ o.customerAddress }}</p>
+                    <p class="muted">{{ o.orderedAt | date: 'short' }}</p>
+                    <p>Total: {{ total(o) | currency: 'HUF' }}</p>
+                  </mat-card-content>
+                </mat-card>
+              }
+            </div>
           }
-        </div>
-      }
+        </mat-card-content>
+      </mat-card>
 
-      <h2>Couriers</h2>
-      @if (couriers().length === 0) {
-        <p class="muted">No couriers.</p>
-      } @else {
-        <div class="cards">
-          @for (c of couriers(); track c.id) {
-            <mat-card>
-              <mat-card-content>
-                <div class="courier-header">
-                  <h3>{{ c.name }}</h3>
-                  @if (c.isBusy) {
-                    <mat-chip class="busy">Busy</mat-chip>
-                  } @else {
-                    <mat-chip class="free">Free</mat-chip>
-                  }
-                </div>
-                <p class="muted">Capacity: {{ c.capacity }}</p>
-                @let ownOrders = ordersForCourier(c.id);
-                @if (ownOrders.length === 0) {
-                  <p class="muted">No active orders.</p>
-                } @else {
-                  <ul class="orders-list">
-                    @for (o of ownOrders; track o.id) {
-                      <li>
-                        Order #{{ o.id }} — {{ o.customerName }}
-                        ({{ total(o) | currency: 'HUF' }})
-                      </li>
+      <mat-divider class="section-divider"></mat-divider>
+
+      <mat-card appearance="outlined" class="section-card">
+        <mat-card-header>
+          <mat-card-title>Couriers</mat-card-title>
+          <mat-card-subtitle>Capacity and current load</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          @if (couriers().length === 0) {
+            <p class="muted">No couriers.</p>
+          } @else {
+            <div class="cards">
+              @for (c of couriers(); track c.id) {
+                <mat-card>
+                  <mat-card-content>
+                    <div class="courier-header">
+                      <h3>{{ c.name }}</h3>
+                      @if (c.isBusy) {
+                        <mat-chip class="busy">Busy</mat-chip>
+                      } @else {
+                        <mat-chip class="free">Free</mat-chip>
+                      }
+                    </div>
+                    <p class="muted">Capacity: {{ c.capacity }}</p>
+                    @let ownOrders = ordersForCourier(c.id);
+                    @if (ownOrders.length === 0) {
+                      <p class="muted">No active orders.</p>
+                    } @else {
+                      <ul class="orders-list">
+                        @for (o of ownOrders; track o.id) {
+                          <li>
+                            Order #{{ o.id }} — {{ o.customerName }}
+                            ({{ total(o) | currency: 'HUF' }})
+                          </li>
+                        }
+                      </ul>
                     }
-                  </ul>
-                }
-                <a mat-stroked-button [routerLink]="['/couriers', c.id, 'orders']">
-                  View details
-                </a>
-              </mat-card-content>
-            </mat-card>
+                    <a mat-stroked-button [routerLink]="['/couriers', c.id, 'orders']">
+                      View details
+                    </a>
+                  </mat-card-content>
+                </mat-card>
+              }
+            </div>
           }
-        </div>
-      }
+        </mat-card-content>
+      </mat-card>
     </section>
   `,
   styles: [
     `
+      .section-card {
+        margin-bottom: 0;
+      }
+      .section-divider {
+        margin: var(--section-gap, 20px) 0;
+      }
       .cards {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
