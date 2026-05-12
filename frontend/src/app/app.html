@@ -1,0 +1,40 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <a routerLink="/" class="brand">
+    <mat-icon>restaurant</mat-icon>
+    <span>FoodBear</span>
+  </a>
+
+  <nav class="nav-links">
+    <a mat-button routerLink="/partners" routerLinkActive="active">Partners</a>
+    <a mat-button routerLink="/foods" routerLinkActive="active">Foods</a>
+    <a mat-button routerLink="/couriers" routerLinkActive="active">Couriers</a>
+    <a mat-button routerLink="/orders" routerLinkActive="active">Orders</a>
+    <a mat-button routerLink="/orders/assign" routerLinkActive="active">Assignment</a>
+    <a mat-button routerLink="/stats" routerLinkActive="active">Stats</a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  @if (auth.isLoggedIn()) {
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{ auth.user()?.username }}
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Log out</span>
+      </button>
+    </mat-menu>
+  } @else {
+    <a mat-button routerLink="/login">
+      <mat-icon>login</mat-icon>
+      Log in
+    </a>
+    <a mat-stroked-button routerLink="/register">Register</a>
+  }
+</mat-toolbar>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

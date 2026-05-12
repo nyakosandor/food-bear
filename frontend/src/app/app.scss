@@ -1,0 +1,32 @@
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-right: 12px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+
+    a.active {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+  }
+}
+
+main {
+  display: block;
+}
